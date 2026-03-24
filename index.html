@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Robi Faro'id — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@400;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<style>
+  /* ===================== CSS VARIABLES ===================== */
+  :root {
+    --blue: #1a73e8;
+    --blue-hover: #1557b0;
+    --red: #ea4335;
+    --yellow: #fbbc04;
+    --green: #34a853;
+    --blue2: #4285f4;
+
+    --bg: #ffffff;
+    --bg2: #f8f9fa;
+    --bg3: #e8eaed;
+    --surface: #ffffff;
+    --surface2: #f1f3f4;
+    --border: #dadce0;
+    --text: #202124;
+    --text2: #5f6368;
+    --text3: #80868b;
+    --shadow: rgba(0,0,0,0.1);
+    --shadow2: rgba(0,0,0,0.2);
+    --nav-bg: rgba(255,255,255,0.9);
+    --card-hover: rgba(26,115,232,0.04);
+    --chip-bg: #e8f0fe;
+    --chip-text: #1967d2;
+  }
+
+  [data-theme="dark"] {
+    --bg: #202124;
+    --bg2: #292a2d;
+    --bg3: #35363a;
+    --surface: #292a2d;
+    --surface2: #35363a;
+    --border: #3c4043;
+    --text: #e8eaed;
+    --text2: #9aa0a6;
+    --text3: #5f6368;
+    --shadow: rgba(0,0,0,0.4);
+    --shadow2: rgba(0,0,0,0.6);
+    --nav-bg: rgba(32,33,36,0.92);
+    --card-hover: rgba(138,180,248,0.08);
+    --chip-bg: #1e3a5f;
+    --chip-text: #8ab4f8;
+  }
+
+  /* ===================== RESET ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: var(--blue); }
+  img { max-width: 100%; display: block; }
+
+  /* ===================== SCROLLBAR ===================== */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* ===================== NAVBAR ===================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 20px; font-weight: 500;
+    color: var(--text);
+  }
+  .nav-logo-dots { display: flex; gap: 3px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+  .dot:nth-child(1) { background: var(--blue2); animation-delay: 0s; }
+  .dot:nth-child(2) { background: var(--red); animation-delay: 0.15s; }
+  .dot:nth-child(3) { background: var(--yellow); animation-delay: 0.3s; }
+  .dot:nth-child(4) { background: var(--green); animation-delay: 0.45s; }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    color: var(--text2);
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover {
+    background: var(--surface2);
+    color: var(--text);
+  }
+  .nav-links a.active { color: var(--blue); }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+  .theme-toggle {
+    width: 40px; height: 40px;
+    border: none; border-radius: 50%;
+    background: var(--surface2);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text2);
+    transition: background 0.2s, color 0.2s;
+    font-size: 20px;
+  }
+  .theme-toggle:hover { background: var(--border); color: var(--text); }
+
+  .hamburger {
+    display: none;
+    width: 40px; height: 40px;
+    border: none; border-radius: 50%;
+    background: none; cursor: pointer;
+    align-items: center; justify-content: center;
+    color: var(--text2); font-size: 24px;
+  }
+
+  /* ===================== MOBILE NAV ===================== */
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 64px; left: 0; right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    z-index: 999;
+    padding: 12px;
+    flex-direction: column; gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    transition: background 0.2s;
+  }
+  .mobile-menu a:hover { background: var(--surface2); }
+
+  /* ===================== HERO ===================== */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: var(--bg);
+  }
+  .hero-bg-circles {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+  .hero-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.06;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-circle:nth-child(1) { width: 500px; height: 500px; background: var(--blue2); top: -100px; right: -100px; animation-delay: 0s; }
+  .hero-circle:nth-child(2) { width: 300px; height: 300px; background: var(--red); bottom: 100px; left: -50px; animation-delay: 2s; }
+  .hero-circle:nth-child(3) { width: 200px; height: 200px; background: var(--green); top: 200px; left: 30%; animation-delay: 4s; }
+  .hero-circle:nth-child(4) { width: 150px; height: 150px; background: var(--yellow); bottom: 50px; right: 20%; animation-delay: 1s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 1100px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .hero-text { }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px; font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .hero-badge .material-icons-round { font-size: 16px; }
+
+  .hero-name {
+    font-family: 'Google Sans Display', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    animation: fadeInUp 0.6s ease 0.1s both;
+  }
+  .hero-name .highlight-blue { color: var(--blue2); }
+  .hero-name .highlight-red { color: var(--red); }
+  .hero-name .highlight-yellow { color: var(--yellow); }
+  .hero-name .highlight-green { color: var(--green); }
+
+  .hero-title {
+    font-size: 20px; color: var(--text2);
+    font-family: 'Google Sans', sans-serif;
+    margin-bottom: 16px;
+    animation: fadeInUp 0.6s ease 0.2s both;
+  }
+
+  .hero-desc {
+    font-size: 16px; color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.6s ease 0.3s both;
+  }
+
+  .hero-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.6s ease 0.35s both;
+  }
+  .chip {
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px; font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+  }
+
+  .hero-btns {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    animation: fadeInUp 0.6s ease 0.4s both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    box-shadow: 0 1px 3px var(--shadow);
+  }
+  .btn-primary:hover { background: var(--blue-hover); box-shadow: 0 4px 12px var(--shadow2); transform: translateY(-1px); color: white; }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--blue);
+    padding: 11px 23px;
+    border-radius: 24px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    border: 1.5px solid var(--blue);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { background: var(--chip-bg); transform: translateY(-1px); }
+
+  .hero-image-wrap {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeInRight 0.8s ease 0.2s both;
+  }
+  .hero-photo-ring {
+    position: relative;
+    width: 300px; height: 300px;
+  }
+  .ring {
+    position: absolute; border-radius: 50%;
+    border: 2px solid transparent;
+    animation: spinRing 8s linear infinite;
+  }
+  .ring-1 { inset: -15px; border-top-color: var(--blue2); border-right-color: var(--blue2); animation-duration: 8s; }
+  .ring-2 { inset: -25px; border-bottom-color: var(--red); border-left-color: var(--red); animation-duration: 12s; animation-direction: reverse; }
+  .ring-3 { inset: -38px; border-top-color: var(--yellow); animation-duration: 18s; }
+  @keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-photo {
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--surface);
+    box-shadow: 0 8px 32px var(--shadow2);
+  }
+  .hero-photo-placeholder {
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue2), var(--green));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Google Sans Display', sans-serif;
+    font-size: 80px; color: white; font-weight: 700;
+    border: 4px solid var(--surface);
+    box-shadow: 0 8px 32px var(--shadow2);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ===================== SECTION BASE ===================== */
+  section { padding: 80px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-header { margin-bottom: 48px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    color: var(--blue);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .section-label .material-icons-round { font-size: 16px; }
+  .section-title {
+    font-family: 'Google Sans Display', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--text2); max-width: 600px;
+    line-height: 1.7;
+  }
+
+  /* ===================== DIVIDER ===================== */
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ===================== ABOUT ===================== */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: start;
+  }
+  .about-text p {
+    font-size: 16px; color: var(--text2); line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 16px; margin-top: 32px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { box-shadow: 0 4px 20px var(--shadow); transform: translateY(-2px); }
+  .stat-num {
+    font-family: 'Google Sans Display', sans-serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--blue2);
+  }
+  .stat-label { font-size: 13px; color: var(--text2); margin-top: 4px; font-family: 'Google Sans', sans-serif; }
+
+  .about-edu { }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .edu-card:hover { box-shadow: 0 4px 20px var(--shadow); transform: translateY(-2px); }
+  .edu-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .edu-icon.blue { background: #e8f0fe; color: var(--blue2); }
+  .edu-icon.green { background: #e6f4ea; color: var(--green); }
+  [data-theme="dark"] .edu-icon.blue { background: #1e3a5f; color: #8ab4f8; }
+  [data-theme="dark"] .edu-icon.green { background: #1e3b2e; color: #81c995; }
+  .edu-body h3 { font-family: 'Google Sans', sans-serif; font-size: 16px; font-weight: 500; color: var(--text); }
+  .edu-body p { font-size: 14px; color: var(--text2); margin-top: 4px; }
+
+  /* ===================== ACHIEVEMENTS ===================== */
+  .achievements-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .achievement-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .achievement-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    height: 3px; width: 100%;
+    background: linear-gradient(90deg, var(--blue2), var(--green));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .achievement-card:hover::before { transform: scaleX(1); }
+  .achievement-card:hover { box-shadow: 0 4px 20px var(--shadow); transform: translateY(-2px); }
+
+  .ach-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .ach-body h3 { font-family: 'Google Sans', sans-serif; font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.4; }
+  .ach-body p { font-size: 13px; color: var(--text3); margin-top: 4px; }
+
+  /* ===================== CERTIFICATIONS ===================== */
+  #certifications { background: var(--bg2); }
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .cert-card:hover { box-shadow: 0 8px 32px var(--shadow2); transform: translateY(-4px); }
+  .cert-img-wrap {
+    width: 100%; aspect-ratio: 16/9;
+    overflow: hidden; background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cert-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .cert-card:hover .cert-img-wrap img { transform: scale(1.05); }
+  .cert-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--chip-bg), var(--bg3));
+    color: var(--chip-text); font-size: 36px;
+  }
+  .cert-info { padding: 16px; }
+  .cert-info h3 { font-family: 'Google Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.4; }
+  .cert-info p { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+  /* ===================== EXPERIENCE ===================== */
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 23px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .exp-item {
+    display: flex; gap: 20px; margin-bottom: 32px;
+    position: relative;
+  }
+  .exp-dot {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; z-index: 1;
+    color: var(--blue2);
+    font-size: 20px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .exp-item:hover .exp-dot { border-color: var(--blue2); background: var(--chip-bg); }
+  .exp-card {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .exp-card:hover { box-shadow: 0 4px 20px var(--shadow); transform: translateX(4px); }
+  .exp-card h3 { font-family: 'Google Sans', sans-serif; font-size: 16px; font-weight: 500; color: var(--text); }
+  .exp-card .company { font-size: 14px; color: var(--blue2); font-weight: 500; margin-top: 4px; }
+  .exp-card .period {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--text3); margin-top: 8px;
+    background: var(--surface2);
+    padding: 4px 10px; border-radius: 12px;
+  }
+  .period .material-icons-round { font-size: 12px; }
+
+  /* ===================== ACTIVITIES ===================== */
+  #activities { background: var(--bg2); }
+  .activities-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .activity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .activity-card:hover { box-shadow: 0 4px 20px var(--shadow); transform: translateY(-4px); }
+  .activity-img-wrap {
+    width: 100%; aspect-ratio: 4/3;
+    overflow: hidden; background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .activity-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .activity-card:hover .activity-img-wrap img { transform: scale(1.05); }
+  .activity-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--chip-bg), var(--bg3));
+  }
+  .activity-img-placeholder svg { width: 48px; height: 48px; color: var(--chip-text); fill: var(--chip-text); }
+  .activity-label {
+    padding: 14px 16px;
+  }
+  .activity-card h3 { font-family: 'Google Sans', sans-serif; font-size: 15px; font-weight: 500; color: var(--text); }
+
+  /* ===================== PUBLICATIONS ===================== */
+  .pub-tabs {
+    display: flex; gap: 4px;
+    background: var(--surface2);
+    padding: 4px;
+    border-radius: 24px;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+  .pub-tab {
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    border: none; cursor: pointer;
+    background: transparent;
+    color: var(--text2);
+    transition: background 0.2s, color 0.2s;
+  }
+  .pub-tab.active { background: var(--surface); color: var(--blue); box-shadow: 0 1px 4px var(--shadow); }
+  .pub-panel { display: none; }
+  .pub-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+
+  .pub-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .pub-card:hover { box-shadow: 0 8px 32px var(--shadow2); transform: translateY(-4px); }
+  .pub-img-wrap {
+    width: 100%; aspect-ratio: 3/4;
+    overflow: hidden; background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pub-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .pub-card:hover .pub-img-wrap img { transform: scale(1.05); }
+  .pub-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .pub-info { padding: 16px; }
+  .pub-info .pub-type {
+    font-size: 11px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--blue2);
+    font-family: 'Google Sans', sans-serif; margin-bottom: 6px;
+  }
+  .pub-info h3 { font-family: 'Google Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.4; }
+
+  /* ===================== PROJECTS ===================== */
+  #projects { background: var(--bg2); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+    position: relative;
+  }
+  .project-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card.p-blue::after { background: var(--blue2); }
+  .project-card.p-red::after { background: var(--red); }
+  .project-card.p-green::after { background: var(--green); }
+  .project-card.p-yellow::after { background: var(--yellow); }
+  .project-card:hover::after { opacity: 1; }
+  .project-card:hover { box-shadow: 0 8px 32px var(--shadow2); transform: translateY(-4px); }
+
+  .proj-img-wrap {
+    width: 100%; aspect-ratio: 16/9;
+    overflow: hidden; background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .proj-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .project-card:hover .proj-img-wrap img { transform: scale(1.05); }
+  .proj-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--chip-bg), var(--bg3));
+  }
+  .proj-img-placeholder svg { width: 40px; height: 40px; fill: var(--chip-text); }
+
+  .proj-body { padding: 24px; }
+
+  .proj-num {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px; color: var(--text3);
+    margin-bottom: 10px;
+  }
+  .project-card h3 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 17px; font-weight: 500; color: var(--text);
+    line-height: 1.4; margin-bottom: 12px;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .proj-tag {
+    background: var(--surface2);
+    color: var(--text2);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px; font-family: 'Roboto Mono', monospace;
+  }
+
+  /* ===================== CONTACT ===================== */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: start;
+  }
+  .contact-info p {
+    font-size: 16px; color: var(--text2); line-height: 1.7; margin-bottom: 32px;
+  }
+  .social-links { display: flex; flex-direction: column; gap: 12px; }
+  .social-link {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+  }
+  .social-link:hover { box-shadow: 0 4px 20px var(--shadow); transform: translateX(4px); border-color: var(--blue2); color: var(--text); }
+  .social-link-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .sl-ig { background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7); color: white; }
+  .sl-gh { background: #24292e; color: white; }
+  .social-link-info h4 { font-family: 'Google Sans', sans-serif; font-size: 15px; font-weight: 500; }
+  .social-link-info p { font-size: 13px; color: var(--text3); margin-top: 2px; }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .contact-card h3 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 22px; font-weight: 500; color: var(--text);
+    margin-bottom: 8px;
+  }
+  .contact-card p { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+  .contact-details { display: flex; flex-direction: column; gap: 16px; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px; color: var(--text2);
+  }
+  .contact-detail .material-icons-round { color: var(--blue2); font-size: 20px; }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Google Sans Display', sans-serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--text); margin-bottom: 16px;
+  }
+  .footer-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 16px; }
+  .footer-dot { width: 8px; height: 8px; border-radius: 50%; }
+  footer p { font-size: 13px; color: var(--text3); }
+
+  /* ===================== SCROLL REVEAL ===================== */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+    .hero-image-wrap { order: -1; }
+    .hero-photo-ring { width: 220px; height: 220px; }
+    .hero-photo, .hero-photo-placeholder { width: 220px; height: 220px; font-size: 60px; }
+    .hero-btns { justify-content: center; }
+    .hero-chips { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .pub-panel.active { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  }
+
+  /* ===================== LIGHTBOX ===================== */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.9);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-img { max-width: 90vw; max-height: 90vh; border-radius: 8px; object-fit: contain; }
+  .lightbox-close {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none; color: white;
+    width: 44px; height: 44px; border-radius: 50%;
+    font-size: 24px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+  /* ===================== TYPING CURSOR ===================== */
+  .typing-cursor::after {
+    content: '|'; animation: blink 1s infinite;
+    color: var(--blue2);
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* ===================== BACK TO TOP ===================== */
+  #back-top {
+    position: fixed; bottom: 32px; right: 32px; z-index: 500;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--blue);
+    color: white; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 12px var(--shadow2);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, transform 0.2s;
+  }
+  #back-top.visible { opacity: 1; pointer-events: all; }
+  #back-top:hover { transform: translateY(-4px); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    AR
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      <span class="material-icons-round">dark_mode</span>
+    </button>
+    <button class="hamburger" id="hamburger">
+      <span class="material-icons-round">menu</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#achievements" onclick="closeMobile()">Achievements</a>
+  <a href="#certifications" onclick="closeMobile()">Certifications</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#publications" onclick="closeMobile()">Publications</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section id="home">
+  <div class="hero-bg">
+    <div class="hero-bg-circles">
+      <div class="hero-circle"></div>
+      <div class="hero-circle"></div>
+      <div class="hero-circle"></div>
+      <div class="hero-circle"></div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="material-icons-round">auto_awesome</span>
+        Available for opportunities
+      </div>
+      <h1 class="hero-name">
+        <span class="highlight-blue">Ahmad</span> <span class="highlight-red">Robi</span><br>
+        <span class="highlight-yellow">Faro</span><span class="highlight-green">'id</span>
+      </h1>
+      <p class="hero-title">
+        <span id="typing-text" class="typing-cursor"></span>
+      </p>
+      <p class="hero-desc">
+        Informatics student at Universitas Jember with a passion for AI, data science, entrepreneurship, and creative writing. Building meaningful digital solutions while crafting compelling stories.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">AI & ML</span>
+        <span class="chip">Barista</span>
+        <span class="chip">Author</span>
+        <span class="chip">Podcaster</span>
+        <span class="chip">Entrepreneur</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">
+          <span class="material-icons-round" style="font-size:18px;">rocket_launch</span>
+          View Projects
+        </a>
+        <a href="#contact" class="btn-outline">
+          <span class="material-icons-round" style="font-size:18px;">mail</span>
+          Get in Touch
+        </a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-photo-ring">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <img src="Foto/foto.png" alt="Ahmad Robi Faro'id" class="hero-photo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="hero-photo-placeholder" style="display:none;">AR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="material-icons-round">person</span> About Me</div>
+      <h2 class="section-title">Who I Am</h2>
+      <p class="section-desc">A multidisciplinary individual blending technology, creativity, and entrepreneurship.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm <strong>Ahmad Robi Faro'id</strong>, an Informatics student at Universitas Jember who thrives at the intersection of technology and creativity. I design intelligent systems and write code that solves real-world problems.</p>
+        <p>Beyond the screen, I'm a published fiction and academic author, a trained barista, a podcast talent, and an active academic competition participant — always pushing to grow in every dimension.</p>
+        <p>I believe in lifelong learning, and I'm constantly seeking new challenges that expand my skill set, whether it's building AI-powered applications, competing nationally, or crafting the next chapter of a novel.</p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Projects Built</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Achievements</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Fiction Books</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Research Papers</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-edu reveal">
+        <div class="edu-card">
+          <div class="edu-icon blue"><span class="material-icons-round">school</span></div>
+          <div class="edu-body">
+            <h3>Universitas Jember</h3>
+            <p>Prodi Informatika (Informatics)</p>
+            <p style="font-size:12px; color:var(--text3); margin-top:6px;">Current · Pursuing Bachelor's Degree</p>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon green"><span class="material-icons-round">menu_book</span></div>
+          <div class="edu-body">
+            <h3>SMA Negeri Balung</h3>
+            <p>Senior High School</p>
+            <p style="font-size:12px; color:var(--text3); margin-top:6px;">Graduated</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== ACHIEVEMENTS ===================== -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="material-icons-round">emoji_events</span> Achievements</div>
+      <h2 class="section-title">Awards & Recognition</h2>
+      <p class="section-desc">Milestones earned through dedication, competition, and continuous growth.</p>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <div class="ach-icon"><span class="material-icons-round">military_tech</span></div>
+        <div class="ach-body">
+          <h3>3rd Place — Pilmapres Fakultas Ilmu Komputer</h3>
+          <p>2025 · Universitas Jember</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon"><span class="material-icons-round">workspace_premium</span></div>
+        <div class="ach-body">
+          <h3>Grand Finalist — National Business Idea Competition FEST</h3>
+          <p>2025 · National Level</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon"><span class="material-icons-round">check_circle</span></div>
+        <div class="ach-body">
+          <h3>Passed Internal Selection — PKM RSH Proposal</h3>
+          <p>2025 · Universitas Jember</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon"><span class="material-icons-round">groups</span></div>
+        <div class="ach-body">
+          <h3>Participant — National Business Idea Competition HOLOGY</h3>
+          <p>2024 · Universitas Brawijaya</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon"><span class="material-icons-round">lightbulb</span></div>
+        <div class="ach-body">
+          <h3>Participant — Business Model Canvas BE FEST UNEJ</h3>
+          <p>2025 · Universitas Jember</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== CERTIFICATIONS ===================== -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="material-icons-round">verified</span> Certifications</div>
+      <h2 class="section-title">Certificates & Credentials</h2>
+      <p class="section-desc">Click any certificate to view it in detail.</p>
+    </div>
+    <div class="certs-grid">
+      <!-- Cert 1 -->
+      <div class="cert-card reveal" onclick="openLightbox('Foto/III.jpg')">
+        <div class="cert-img-wrap">
+          <img src="Foto/III.jpg" alt="Juara III Pilmapres FASILKOM 2025"
+            onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:36px;color:var(--chip-text)\'>military_tech</span></div>'">
+        </div>
+        <div class="cert-info">
+          <h3>3rd Place Pilmapres FASILKOM</h3>
+          <p>2025</p>
+        </div>
+      </div>
+      <!-- Cert 2 -->
+      <div class="cert-card reveal" onclick="openLightbox('Foto/1.jpg')">
+        <div class="cert-img-wrap">
+          <img src="Foto/1.jpg" alt="Top 10 Startup Founder Clash 2025"
+            onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:36px;color:var(--chip-text)\'>rocket_launch</span></div>'">
+        </div>
+        <div class="cert-info">
+          <h3>Top 10 Startup Founder Clash</h3>
+          <p>2025</p>
+        </div>
+      </div>
+      <!-- Cert 3 -->
+      <div class="cert-card reveal" onclick="openLightbox('Foto/2.jpg')">
+        <div class="cert-img-wrap">
+          <img src="Foto/2.jpg" alt="Future Entrepreneur Summit 2024"
+            onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:36px;color:var(--chip-text)\'>lightbulb</span></div>'">
+        </div>
+        <div class="cert-info">
+          <h3>Future Entrepreneur Summit</h3>
+          <p>2024</p>
+        </div>
+      </div>
+      <!-- Cert 4 -->
+      <div class="cert-card reveal" onclick="openLightbox('Foto/3.jpg')">
+        <div class="cert-img-wrap">
+          <img src="Foto/3.jpg" alt="Training Public Speaking GROW PROJECT 2024"
+            onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:36px;color:var(--chip-text)\'>record_voice_over</span></div>'">
+        </div>
+        <div class="cert-info">
+          <h3>Public Speaking Training — GROW PROJECT</h3>
+          <p>2024</p>
+        </div>
+      </div>
+      <!-- Cert 5 -->
+      <div class="cert-card reveal" onclick="openLightbox('Foto/4.jpg')">
+        <div class="cert-img-wrap">
+          <img src="Foto/4.jpg" alt="National Webinar Skill Development 2025"
+            onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:36px;color:var(--chip-text)\'>public</span></div>'">
+        </div>
+        <div class="cert-info">
+          <h3>National Webinar Skill Development</h3>
+          <p>2025</p>
+        </div>
+      </div>
+      <!-- Cert 6 -->
+      <div class="cert-card reveal" onclick="openLightbox('Foto/5.jpg')">
+        <div class="cert-img-wrap">
+          <img src="Foto/5.jpg" alt="National Entrepreneurship Training 2025"
+            onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:36px;color:var(--chip-text)\'>trending_up</span></div>'">
+        </div>
+        <div class="cert-info">
+          <h3>National Entrepreneurship Training</h3>
+          <p>2025</p>
+        </div>
+      </div>
+      <!-- Cert 7 -->
+      <div class="cert-card reveal" onclick="openLightbox('Foto/6.jpg')">
+        <div class="cert-img-wrap">
+          <img src="Foto/6.jpg" alt="International Fest Goworld Asia Futurepreneur 2024"
+            onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:36px;color:var(--chip-text)\'>language</span></div>'">
+        </div>
+        <div class="cert-info">
+          <h3>International Goworld Asia Futurepreneur Selection</h3>
+          <p>2024</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="material-icons-round">work</span> Experience</div>
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-desc">Professional roles spanning tech, hospitality, and education.</p>
+    </div>
+    <div class="exp-timeline">
+      <div class="exp-item reveal">
+        <div class="exp-dot"><span class="material-icons-round">coffee</span></div>
+        <div class="exp-card">
+          <h3>Barista</h3>
+          <div class="company">Margin Café Escape</div>
+          <span class="period"><span class="material-icons-round">schedule</span> Present</span>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-dot"><span class="material-icons-round">school</span></div>
+        <div class="exp-card">
+          <h3>Private Mentor & Academic Consultant</h3>
+          <div class="company">Self-employed</div>
+          <span class="period"><span class="material-icons-round">schedule</span> Present</span>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-dot"><span class="material-icons-round">local_bar</span></div>
+        <div class="exp-card">
+          <h3>Head Bar</h3>
+          <div class="company">Roene Café And Resto</div>
+          <span class="period"><span class="material-icons-round">schedule</span> Feb 2026</span>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-dot"><span class="material-icons-round">photo_camera</span></div>
+        <div class="exp-card">
+          <h3>Content Creator & Content Management</h3>
+          <div class="company">SoI Café</div>
+          <span class="period"><span class="material-icons-round">schedule</span> Aug 2025 – Feb 2026</span>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-dot"><span class="material-icons-round">coffee_maker</span></div>
+        <div class="exp-card">
+          <h3>Barista</h3>
+          <div class="company">SoI Café</div>
+          <span class="period"><span class="material-icons-round">schedule</span> Aug 2025 – Feb 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== ACTIVITIES ===================== -->
+<section id="activities">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="material-icons-round">local_activity</span> Activities</div>
+      <h2 class="section-title">Latest Activities</h2>
+    </div>
+    <div class="activities-grid">
+      <div class="activity-card reveal">
+        <div class="activity-img-wrap">
+          <img src="Foto/buku.jpg" alt="Author / Writer"
+            onerror="this.parentElement.innerHTML='<div class=\'activity-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z\'/></svg></div>'">
+        </div>
+        <div class="activity-label">
+          <h3>Author / Writer</h3>
+        </div>
+      </div>
+      <div class="activity-card reveal">
+        <div class="activity-img-wrap">
+          <img src="Foto/8.jpg" alt="Barista"
+            onerror="this.parentElement.innerHTML='<div class=\'activity-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z\'/></svg></div>'">
+        </div>
+        <div class="activity-label">
+          <h3>Barista</h3>
+        </div>
+      </div>
+      <div class="activity-card reveal">
+        <div class="activity-img-wrap">
+          <img src="Foto/9.jpg" alt="Podcast Talent — ENPODS 2025"
+            onerror="this.parentElement.innerHTML='<div class=\'activity-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V5zm6 6c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z\'/></svg></div>'">
+        </div>
+        <div class="activity-label">
+          <h3>Podcast Talent — ENPODS 2025</h3>
+        </div>
+      </div>
+      <div class="activity-card reveal">
+        <div class="activity-img-wrap">
+          <img src="Foto/7.jpg" alt="Pilmapres 2025"
+            onerror="this.parentElement.innerHTML='<div class=\'activity-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z\'/></svg></div>'">
+        </div>
+        <div class="activity-label">
+          <h3>Pilmapres 2025</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section id="publications">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="material-icons-round">menu_book</span> Publications</div>
+      <h2 class="section-title">My Publications</h2>
+      <p class="section-desc">Fiction books and academic research that explore ideas across disciplines.</p>
+    </div>
+    <div class="pub-tabs reveal">
+      <button class="pub-tab active" onclick="switchTab('fiction', this)">Fiction</button>
+      <button class="pub-tab" onclick="switchTab('academic', this)">Academic</button>
+    </div>
+
+    <!-- FICTION -->
+    <div class="pub-panel active" id="panel-fiction">
+      <div class="pub-card reveal" onclick="openLightbox('Foto/10.jpg')">
+        <div class="pub-img-wrap">
+          <img src="Foto/10.jpg" alt="Novel Valtheria"
+            onerror="this.parentElement.innerHTML='<div class=\'pub-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:48px;color:var(--chip-text)\'>menu_book</span></div>'">
+        </div>
+        <div class="pub-info">
+          <div class="pub-type">Novel</div>
+          <h3>Valtheria</h3>
+        </div>
+      </div>
+      <div class="pub-card reveal" onclick="openLightbox('Foto/11.jpg')">
+        <div class="pub-img-wrap">
+          <img src="Foto/11.jpg" alt="Novel Baskara"
+            onerror="this.parentElement.innerHTML='<div class=\'pub-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:48px;color:var(--chip-text)\'>menu_book</span></div>'">
+        </div>
+        <div class="pub-info">
+          <div class="pub-type">Novel</div>
+          <h3>Baskara</h3>
+        </div>
+      </div>
+      <div class="pub-card reveal" onclick="openLightbox('Foto/12.jpg')">
+        <div class="pub-img-wrap">
+          <img src="Foto/12.jpg" alt="Novel Hanya ada sedikit bintang malam ini"
+            onerror="this.parentElement.innerHTML='<div class=\'pub-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:48px;color:var(--chip-text)\'>nights_stay</span></div>'">
+        </div>
+        <div class="pub-info">
+          <div class="pub-type">Novel</div>
+          <h3>Hanya Ada Sedikit Bintang Malam Ini</h3>
+        </div>
+      </div>
+      <div class="pub-card reveal" onclick="openLightbox('Foto/13.jpg')">
+        <div class="pub-img-wrap">
+          <img src="Foto/13.jpg" alt="Motivation Book Seni Berfikir Bahagia"
+            onerror="this.parentElement.innerHTML='<div class=\'pub-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:48px;color:var(--chip-text)\'>auto_stories</span></div>'">
+        </div>
+        <div class="pub-info">
+          <div class="pub-type">Motivation Book</div>
+          <h3>Seni Berfikir Bahagia</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACADEMIC -->
+    <div class="pub-panel" id="panel-academic">
+      <div class="pub-card reveal" onclick="openLightbox('Foto/kr.png')">
+        <div class="pub-img-wrap">
+          <img src="Foto/kr.png" alt="Krisis Kepakaran"
+            onerror="this.parentElement.innerHTML='<div class=\'pub-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:48px;color:var(--chip-text)\'>import_contacts</span></div>'">
+        </div>
+        <div class="pub-info">
+          <div class="pub-type">Book</div>
+          <h3>Krisis Kepakaran: Cognitive Bias and the Collapse of Knowledge Authority in the Digital Age</h3>
+        </div>
+      </div>
+      <div class="pub-card reveal" onclick="openLightbox('Foto/vr.png')">
+        <div class="pub-img-wrap">
+          <img src="Foto/vr.png" alt="Pengaruh VR dalam PJOK"
+            onerror="this.parentElement.innerHTML='<div class=\'pub-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:48px;color:var(--chip-text)\'>science</span></div>'">
+        </div>
+        <div class="pub-info">
+          <div class="pub-type">Article</div>
+          <h3>Pengaruh Persepsi Manfaat Penggunaan Virtual Reality (VR) Dalam Pembelajaran PJOK pada Siswa SMA di Kabupaten Jember</h3>
+        </div>
+      </div>
+      <div class="pub-card reveal" onclick="openLightbox('Foto/z.png')">
+        <div class="pub-img-wrap">
+          <img src="Foto/z.png" alt="Pemetaan Risiko Audit"
+            onerror="this.parentElement.innerHTML='<div class=\'pub-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:48px;color:var(--chip-text)\'>bar_chart</span></div>'">
+        </div>
+        <div class="pub-info">
+          <div class="pub-type">Article</div>
+          <h3>Pemetaan Risiko Audit Berbasis Data Mining: Beneish M-Score dan Altman Z"-Score</h3>
+        </div>
+      </div>
+      <div class="pub-card reveal" onclick="openLightbox('Foto/cam.png')">
+        <div class="pub-img-wrap">
+          <img src="Foto/cam.png" alt="Klasifikasi Penyakit Tanaman"
+            onerror="this.parentElement.innerHTML='<div class=\'pub-img-placeholder\'><span class=\'material-icons-round\' style=\'font-size:48px;color:var(--chip-text)\'>eco</span></div>'">
+        </div>
+        <div class="pub-info">
+          <div class="pub-type">Research</div>
+          <h3>Klasifikasi Penyakit Tanaman Tomat dan Cabai — Transfer Learning MobileNetV2 & Grad-CAM</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="material-icons-round">code</span> Projects</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-desc">From AI systems to e-commerce platforms — built with curiosity and purpose.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card p-blue reveal">
+        <div class="proj-img-wrap">
+          <img src="Foto/" alt="Audit Risk Mapping System"
+            onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z\'/></svg></div>'">
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">01</div>
+          <h3>Audit Risk Mapping System — Data Mining</h3>
+          <div class="proj-tags">
+            <span class="proj-tag">Data Mining</span>
+            <span class="proj-tag">Beneish M-Score</span>
+            <span class="proj-tag">Altman Z-Score</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card p-green reveal">
+        <div class="proj-img-wrap">
+          <img src="Foto/daun.png" alt="Tomato & Chili Disease Classification"
+            onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-14 5 1.39-1.39 3.74-2.24 7-2 .83.05 1.54.2 2 1-5 1-9 5-9 9 0 3 2 4.5 4.5 4.5C14 21 17 18 17 15c0-3-2-4-4-4 1-3 5-4 7-5H17z\'/></svg></div>'">
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">02</div>
+          <h3>Tomato & Chili Disease Classification — Transfer Learning</h3>
+          <div class="proj-tags">
+            <span class="proj-tag">MobileNetV2</span>
+            <span class="proj-tag">Grad-CAM</span>
+            <span class="proj-tag">Python</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card p-red reveal">
+        <div class="proj-img-wrap">
+          <img src="Foto/AI.png" alt="StudyMate — AI Academic Consultant Chatbot"
+            onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z\'/></svg></div>'">
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">03</div>
+          <h3>StudyMate — AI Academic Consultant Chatbot</h3>
+          <div class="proj-tags">
+            <span class="proj-tag">Groq API</span>
+            <span class="proj-tag">Web</span>
+            <span class="proj-tag">AI Chat</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card p-yellow reveal">
+        <div class="proj-img-wrap">
+          <img src="Foto/SO.png" alt="Café Stock Opname — Automatic Inventory Management"
+            onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z\'/></svg></div>'">
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">04</div>
+          <h3>Café Stock Opname — Automatic Inventory Management</h3>
+          <div class="proj-tags">
+            <span class="proj-tag">Web App</span>
+            <span class="proj-tag">Inventory</span>
+            <span class="proj-tag">Database</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card p-blue reveal">
+        <div class="proj-img-wrap">
+          <img src="Foto/bio.png" alt="E-Commerce — Tobacco Products"
+            onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.1 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 23.43 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z\'/></svg></div>'">
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">05</div>
+          <h3>E-Commerce — Tobacco Products Information & Sales</h3>
+          <div class="proj-tags">
+            <span class="proj-tag">E-Commerce</span>
+            <span class="proj-tag">Web</span>
+            <span class="proj-tag">CMS</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card p-green reveal">
+        <div class="proj-img-wrap">
+          <img src="Foto/k.png" alt="Mall Customer Clustering — K-Means"
+            onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z\'/></svg></div>'">
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">06</div>
+          <h3>Mall Customer Clustering — K-Means</h3>
+          <div class="proj-tags">
+            <span class="proj-tag">K-Means</span>
+            <span class="proj-tag">Clustering</span>
+            <span class="proj-tag">Python</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card p-red reveal">
+        <div class="proj-img-wrap">
+          <img src="Foto/br.png" alt="BrownyGift — Flower Bouquet Sales Website"
+            onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M12 22q-1.25 0-2.125-.875T9 19H7q-.825 0-1.413-.588T5 17V7q0-.825.588-1.413T7 5h1q0-1.25.875-2.125T11 2h2q1.25 0 2.125.875T16 5h1q.825 0 1.413.588T19 7v10q0 .825-.588 1.413T17 19h-2q0 1.25-.875 2.125T12 22z\'/></svg></div>'">
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">07</div>
+          <h3>BrownyGift — Flower Bouquet Sales Website</h3>
+          <div class="proj-tags">
+            <span class="proj-tag">E-Commerce</span>
+            <span class="proj-tag">Web Design</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card p-yellow reveal">
+        <div class="proj-img-wrap">
+          <img src="Foto/pl.png" alt="AI-Based Ornamental Plant Trading System"
+            onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-14 5 1.39-1.39 3.74-2.24 7-2 .83.05 1.54.2 2 1-5 1-9 5-9 9 0 3 2 4.5 4.5 4.5C14 21 17 18 17 15c0-3-2-4-4-4 1-3 5-4 7-5H17z\'/></svg></div>'">
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">08</div>
+          <h3>AI-Based Ornamental Plant Trading System</h3>
+          <div class="proj-tags">
+            <span class="proj-tag">AI</span>
+            <span class="proj-tag">Web</span>
+            <span class="proj-tag">Trading System</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="material-icons-round">connect_without_contact</span> Contact</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-desc">Open for collaborations, mentoring, projects, or just a good conversation over coffee </p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p>Whether you have a project idea, want to collaborate on research, need academic mentoring, or just want to connect — my inbox is always open.</p>
+        <br>
+        <div class="social-links">
+          <a href="https://www.instagram.com/ahmd.robi29/" target="_blank" class="social-link">
+            <div class="social-link-icon sl-ig">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </div>
+            <div class="social-link-info">
+              <h4>Instagram</h4>
+              <p>@ahmd.robi29</p>
+            </div>
+          </a>
+          <a href="https://github.com/Robikeren" target="_blank" class="social-link">
+            <div class="social-link-icon sl-gh">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </div>
+            <div class="social-link-info">
+              <h4>GitHub</h4>
+              <p>Robikeren</p>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Let's Collaborate</h3>
+        <p>Reach out through my social channels or find me at Universitas Jember.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="material-icons-round">location_on</span>
+            Jember, East Java, Indonesia
+          </div>
+          <div class="contact-detail">
+            <span class="material-icons-round">school</span>
+            Universitas Jember — Informatics
+          </div>
+          <div class="contact-detail">
+            <span class="material-icons-round">translate</span>
+            Indonesian · English
+          </div>
+          <div class="contact-detail">
+            <span class="material-icons-round">interests</span>
+            AI · Writing · Entrepreneurship · Coffee
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-logo">Ahmad Robi Faro'id</div>
+  <div class="footer-dots">
+    <div class="footer-dot" style="background:#4285f4;"></div>
+    <div class="footer-dot" style="background:#ea4335;"></div>
+    <div class="footer-dot" style="background:#fbbc04;"></div>
+    <div class="footer-dot" style="background:#34a853;"></div>
+  </div>
+  <p>Informatics · Author · Barista · Entrepreneur</p>
+  <p style="margin-top:8px;">© 2025 Ahmad Robi Faro'id. All rights reserved.</p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <span class="material-icons-round">arrow_upward</span>
+</button>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">
+    <span class="material-icons-round">close</span>
+  </button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  /* ===================== THEME TOGGLE ===================== */
+  const html = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const icon = themeBtn.querySelector('.material-icons-round');
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+    localStorage.setItem('theme', theme);
+  }
+
+  const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  setTheme(savedTheme);
+
+  themeBtn.addEventListener('click', () => {
+    setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ===================== MOBILE MENU ===================== */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+
+  /* ===================== ACTIVE NAV LINK ===================== */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+
+    // Back to top
+    const btn = document.getElementById('back-top');
+    if (window.scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+
+  /* ===================== SCROLL REVEAL ===================== */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        // stagger children within grids
+        e.target.style.transitionDelay = (i % 6) * 0.08 + 's';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(r => observer.observe(r));
+
+  /* ===================== TYPING ANIMATION ===================== */
+  const roles = [
+    'Informatics Student',
+    'AI & ML Enthusiast',
+    'Published Author',
+    'Barista & Entrepreneur',
+    'Academic Mentor',
+    'Podcast Talent'
+  ];
+  let ri = 0, ci = 0, deleting = false;
+  const typingEl = document.getElementById('typing-text');
+
+  function type() {
+    const word = roles[ri];
+    if (!deleting) {
+      typingEl.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      typingEl.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(type, deleting ? 50 : 90);
+  }
+  type();
+
+  /* ===================== PUBLICATION TABS ===================== */
+  function switchTab(name, btn) {
+    document.querySelectorAll('.pub-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pub-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + name).classList.add('active');
+  }
+
+  /* ===================== LIGHTBOX ===================== */
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
